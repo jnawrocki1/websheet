@@ -1,0 +1,33 @@
+{
+  "format": "websheet-workbook",
+  "version": 1,
+  "name": "Sample - Flight Hours",
+  "savedAt": "2026-08-13T12:00:00.000Z",
+  "grid": { "columns": 100, "rows": 500 },
+  "cells": {
+    "A1": { "input": "Aircraft", "value": "Aircraft" },
+    "B1": { "input": "Hours", "value": "Hours" },
+    "C1": { "input": "Rate", "value": "Rate" },
+    "D1": { "input": "Total", "value": "Total" },
+    "A2": { "input": "Bell 407", "value": "Bell 407" },
+    "B2": { "input": "42.5", "value": 42.5 },
+    "C2": { "input": "1850", "value": 1850 },
+    "D2": { "input": "=B2*C2", "value": 78625 },
+    "A3": { "input": "UH-60", "value": "UH-60" },
+    "B3": { "input": "18", "value": 18 },
+    "C3": { "input": "6200", "value": 6200 },
+    "D3": { "input": "=B3*C3", "value": 111600 },
+    "A4": { "input": "MD530", "value": "MD530" },
+    "B4": { "input": "31.2", "value": 31.2 },
+    "C4": { "input": "1400", "value": 1400 },
+    "D4": { "input": "=B4*C4", "value": 43680 },
+    "A6": { "input": "Total hours", "value": "Total hours" },
+    "B6": { "input": "=SUM(B2:B4)", "value": 91.7 },
+    "A7": { "input": "Total cost", "value": "Total cost" },
+    "D7": { "input": "=SUM(D2:D4)", "value": 233905 },
+    "A8": { "input": "Avg rate", "value": "Avg rate" },
+    "D8": { "input": "=ROUND(D7/B6,2)", "value": 2550.76 },
+    "A9": { "input": "Status", "value": "Status" },
+    "D9": { "input": "=IF(D7>200000,\"Over budget\",\"OK\")", "value": "Over budget" }
+  }
+}

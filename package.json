@@ -1,0 +1,10 @@
+{
+  "name": "websheet",
+  "version": "1.0.0",
+  "description": "Lightweight web spreadsheet with an Excel-style formula engine. No dependencies, no build step.",
+  "scripts": {
+    "test": "node test/engine.test.js",
+    "start": "python3 -m http.server 3000 --bind 0.0.0.0"
+  },
+  "license": "MIT"
+}

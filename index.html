@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebSheet — Web Spreadsheet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div id="toolbar">
+      <span class="logo">WebSheet</span>
+      <input id="sheet-name" type="text" value="Untitled" title="Workbook name">
+      <button id="btn-new" title="Start a blank workbook">New</button>
+      <button id="btn-open" title="Open a .websheet.json workbook">Open</button>
+      <button id="btn-save" title="Download workbook as JSON">Save</button>
+      <button id="btn-csv" title="Export computed values as CSV">Export CSV</button>
+      <button id="btn-help" title="Formula reference">Help</button>
+      <span id="status"></span>
+      <input id="file-input" type="file" accept=".json,application/json" hidden>
+    </div>
+
+    <div id="formula-bar">
+      <span id="cell-name">A1</span>
+      <input id="formula-input" type="text" spellcheck="false"
+             placeholder="Type a value or a formula starting with =  (e.g. =SUM(A1:A5))">
+    </div>
+
+    <div id="grid" tabindex="0"></div>
+
+    <div id="help-panel" class="hidden">
+      <h3>Quick reference</h3>
+      <p>Start a formula with <code>=</code>. Reference cells like <code>A1</code>, ranges like <code>A1:B10</code>.</p>
+      <ul>
+        <li><b>Math:</b> <code>SUM</code> <code>AVERAGE</code> <code>MIN</code> <code>MAX</code> <code>COUNT</code> <code>COUNTA</code> <code>PRODUCT</code> <code>ABS</code> <code>SQRT</code> <code>POWER</code> <code>MOD</code> <code>ROUND</code> <code>ROUNDUP</code> <code>ROUNDDOWN</code> <code>INT</code></li>
+        <li><b>Logic:</b> <code>IF</code> <code>AND</code> <code>OR</code> <code>NOT</code></li>
+        <li><b>Text:</b> <code>CONCAT</code> <code>LEN</code> <code>UPPER</code> <code>LOWER</code> <code>TRIM</code> <code>LEFT</code> <code>RIGHT</code> <code>MID</code>, join with <code>&amp;</code></li>
+        <li><b>Date:</b> <code>TODAY()</code> <code>NOW()</code></li>
+        <li><b>Operators:</b> <code>+ - * / ^ %</code> and comparisons <code>= &lt;&gt; &lt; &lt;= &gt; &gt;=</code></li>
+      </ul>
+      <h3>Keyboard</h3>
+      <ul>
+        <li><b>Arrows / Tab</b> — move selection</li>
+        <li><b>Enter or F2</b> — edit cell; just start typing to replace</li>
+        <li><b>Esc</b> — cancel edit</li>
+        <li><b>Delete</b> — clear cell</li>
+      </ul>
+      <h3>Files</h3>
+      <ul>
+        <li><b>Save</b> downloads a <code>.websheet.json</code> file (formulas + computed values — machine-readable).</li>
+        <li><b>Open</b> loads a saved workbook.</li>
+        <li><b>Export CSV</b> writes computed values only.</li>
+        <li>Work is also autosaved to your browser.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
